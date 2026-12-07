@@ -8,7 +8,20 @@ from agents.inventory_agent import inventory_agent
 from agents.lead_agent import lead_agent
 
 def run_agents(query, product):
-    """Enhanced agent manager with Lead Agent coordination"""
+    """Run the campaign agents through the LangGraph workflow.
+
+    The graph (see agent_graph.py) runs Creative, Finance and Inventory in
+    parallel, then the Lead agent, with retries and per-agent fallbacks.
+    Set MARKETBRIDGE_LEGACY=1 to use the original sequential pipeline below.
+    """
+    if os.getenv("MARKETBRIDGE_LEGACY") != "1":
+        from agent_graph import run_campaign_graph
+        return run_campaign_graph(query, product)
+    return run_agents_sequential(query, product)
+
+
+def run_agents_sequential(query, product):
+    """Original sequential agent pipeline (kept for comparison)."""
     
     print(f"🚀 Starting agent manager for: {query} - {product}")
     

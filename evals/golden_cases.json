@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "description": "Golden cases for MarketBridge's campaign graph. Expected values follow the business rules (budget tiers, 200-unit reserve, demand by campaign type, 1.5x stock cover for EXCELLENT). Review changes with the domain owner before editing.",
+  "cases": [
+    {
+      "id": "G01",
+      "query": "Product launch for tech professionals",
+      "product": "Wireless Headphones",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 1000,
+        "demand_units": 350,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G02",
+      "query": "Festive sale for students",
+      "product": "Wireless Headphones",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 1000,
+        "demand_units": 450,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G03",
+      "query": "Weekend promotion for gamers",
+      "product": "Wireless Headphones",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 1000,
+        "demand_units": 450,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G04",
+      "query": "Small budget awareness campaign",
+      "product": "Wireless Headphones",
+      "expected": {
+        "campaign_budget": 5000,
+        "roi_multiple": 2.8,
+        "available_units": 1000,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G05",
+      "query": "Large holiday campaign for executives",
+      "product": "Wireless Headphones",
+      "expected": {
+        "campaign_budget": 50000,
+        "roi_multiple": 3.2,
+        "available_units": 1000,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G06",
+      "query": "Brand awareness for remote workers",
+      "product": "Wireless Headphones",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 1000,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G07",
+      "query": "Product launch for tech professionals",
+      "product": "Smart Watch",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 600,
+        "demand_units": 350,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G08",
+      "query": "Festive sale for students",
+      "product": "Smart Watch",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 600,
+        "demand_units": 450,
+        "inventory_status": "ADEQUATE",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "REVIEW NEEDED"
+      }
+    },
+    {
+      "id": "G09",
+      "query": "Weekend promotion for gamers",
+      "product": "Smart Watch",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 600,
+        "demand_units": 450,
+        "inventory_status": "ADEQUATE",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "REVIEW NEEDED"
+      }
+    },
+    {
+      "id": "G10",
+      "query": "Small budget awareness campaign",
+      "product": "Smart Watch",
+      "expected": {
+        "campaign_budget": 5000,
+        "roi_multiple": 2.8,
+        "available_units": 600,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G11",
+      "query": "Large holiday campaign for executives",
+      "product": "Smart Watch",
+      "expected": {
+        "campaign_budget": 50000,
+        "roi_multiple": 3.2,
+        "available_units": 600,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G12",
+      "query": "Brand awareness for remote workers",
+      "product": "Smart Watch",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 600,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G13",
+      "query": "Product launch for tech professionals",
+      "product": "Bluetooth Speaker",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 750,
+        "demand_units": 350,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G14",
+      "query": "Festive sale for students",
+      "product": "Bluetooth Speaker",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 750,
+        "demand_units": 450,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G15",
+      "query": "Weekend promotion for gamers",
+      "product": "Bluetooth Speaker",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 750,
+        "demand_units": 450,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G16",
+      "query": "Small budget awareness campaign",
+      "product": "Bluetooth Speaker",
+      "expected": {
+        "campaign_budget": 5000,
+        "roi_multiple": 2.8,
+        "available_units": 750,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G17",
+      "query": "Large holiday campaign for executives",
+      "product": "Bluetooth Speaker",
+      "expected": {
+        "campaign_budget": 50000,
+        "roi_multiple": 3.2,
+        "available_units": 750,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G18",
+      "query": "Brand awareness for remote workers",
+      "product": "Bluetooth Speaker",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 750,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G19",
+      "query": "Product launch for tech professionals",
+      "product": "Gaming Mouse",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 650,
+        "demand_units": 350,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G20",
+      "query": "Festive sale for students",
+      "product": "Gaming Mouse",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 650,
+        "demand_units": 450,
+        "inventory_status": "ADEQUATE",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "REVIEW NEEDED"
+      }
+    },
+    {
+      "id": "G21",
+      "query": "Weekend promotion for gamers",
+      "product": "Gaming Mouse",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 650,
+        "demand_units": 450,
+        "inventory_status": "ADEQUATE",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "REVIEW NEEDED"
+      }
+    },
+    {
+      "id": "G22",
+      "query": "Small budget awareness campaign",
+      "product": "Gaming Mouse",
+      "expected": {
+        "campaign_budget": 5000,
+        "roi_multiple": 2.8,
+        "available_units": 650,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G23",
+      "query": "Large holiday campaign for executives",
+      "product": "Gaming Mouse",
+      "expected": {
+        "campaign_budget": 50000,
+        "roi_multiple": 3.2,
+        "available_units": 650,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    },
+    {
+      "id": "G24",
+      "query": "Brand awareness for remote workers",
+      "product": "Gaming Mouse",
+      "expected": {
+        "campaign_budget": 15000,
+        "roi_multiple": 2.8,
+        "available_units": 650,
+        "demand_units": 200,
+        "inventory_status": "EXCELLENT",
+        "lead_status": "APPROVED FOR LAUNCH",
+        "final_status": "APPROVED"
+      }
+    }
+  ]
+}

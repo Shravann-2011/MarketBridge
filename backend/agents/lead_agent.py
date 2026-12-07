@@ -37,7 +37,7 @@ def lead_agent(query, product, creative_result, finance_result, inventory_result
     # Generate analysis
     if GEMINI_AVAILABLE:
         try:
-            model = GenerativeModel('gemini-2.0-flash')
+            model = GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-2.0-flash"))
             
             prompt = f"""As Lead Campaign Manager, analyze these agent reports:
 

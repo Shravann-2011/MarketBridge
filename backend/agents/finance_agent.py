@@ -23,7 +23,7 @@ def finance_agent(query, product):
     
     if GEMINI_AVAILABLE:
         try:
-            model = GenerativeModel('gemini-2.0-flash')
+            model = GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-2.0-flash"))
             
             prompt = f"""Budget Analysis for {product} campaign: ${budget_amount:,}
 

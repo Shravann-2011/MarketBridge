@@ -1,0 +1,27 @@
+{
+  "description": "Labelled retrieval queries for the customer index. 'relevant' lists every customer a marketer would expect for the query, judged from the full profile.",
+  "queries": [
+    {"q": "budget headphones for college students", "relevant": ["C002", "C009", "C020"]},
+    {"q": "luxury noise-cancelling headphones for executives who travel", "relevant": ["C007"]},
+    {"q": "wireless gaming headset", "relevant": ["C009", "C005", "C001"]},
+    {"q": "remote workers who need professional audio for work from home", "relevant": ["C005", "C018"]},
+    {"q": "eco-friendly sustainable tech buyers", "relevant": ["C004", "C012"]},
+    {"q": "fitness trackers and workout headphones", "relevant": ["C004", "C002"]},
+    {"q": "durable rugged headphones with long battery life", "relevant": ["C013", "C008"]},
+    {"q": "family electronics with good warranties", "relevant": ["C003", "C010"]},
+    {"q": "stylish gear for designers who care about aesthetics", "relevant": ["C014", "C006"]},
+    {"q": "content creators and social media influencers", "relevant": ["C016", "C004", "C006"]},
+    {"q": "early adopters who want the latest gadgets", "relevant": ["C001", "C011"]},
+    {"q": "small business productivity tools with ROI", "relevant": ["C017", "C015"]},
+    {"q": "comfortable headphones for night shift healthcare workers", "relevant": ["C008"]},
+    {"q": "wireless presentation tools for client meetings", "relevant": ["C019"]},
+    {"q": "high performance gear for data analysts", "relevant": ["C018", "C015"]},
+    {"q": "classroom gadgets for teachers", "relevant": ["C010"]},
+    {"q": "audiophiles who value audio fidelity", "relevant": ["C001", "C005"]},
+    {"q": "wellness and yoga accessories", "relevant": ["C012"]},
+    {"q": "student discounts on career and networking gear", "relevant": ["C020"]},
+    {"q": "startup employees who love innovation", "relevant": ["C011"]},
+    {"q": "value for money practical buyers", "relevant": ["C003", "C013", "C010"]},
+    {"q": "trendy Gen Z shoppers", "relevant": ["C002", "C004", "C016"]}
+  ]
+}

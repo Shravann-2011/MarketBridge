@@ -41,7 +41,7 @@ def inventory_agent(query, product):
     
     if GEMINI_AVAILABLE:
         try:
-            model = GenerativeModel("gemini-2.0-flash")
+            model = GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-2.0-flash"))
             prompt = f"""Inventory Analysis for {product_name}:
 Available Stock: {available} units
 Estimated Campaign Demand: {demand} units
