@@ -1,7 +1,7 @@
 """MCP (Model Context Protocol) server for MarketBridge's enterprise data.
 
 Exposes the ChromaDB customer index and the budget/inventory data as MCP
-tools, so any MCP client (an agent, Claude Desktop, the MCP Inspector) can
+tools, so any MCP client (an agent, an IDE, the MCP Inspector) can
 call them the same way.
 
 Reliability:

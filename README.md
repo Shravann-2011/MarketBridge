@@ -1,144 +1,221 @@
+<div align="center">
 
-![CI](https://github.com/Shravann-2011/MarketBridge/actions/workflows/ci.yml/badge.svg)
+# 🌉 MarketBridge
 
-# MarketBridge – Multi-Agent GenAI Campaign Planner
+**Multi-agent GenAI campaign planner: AI agents plan a marketing campaign together and return a go/no-go decision.**
 
-**1st Place, Silver Spectrum Hackathon 2025** (180+ teams)
+[![CI](https://github.com/Shravann-2011/MarketBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Shravann-2011/MarketBridge/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C)
+![MCP](https://img.shields.io/badge/MCP-tool%20server-6E56CF)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 
-MarketBridge automates marketing campaign planning with specialized LLM agents (Creative, Finance, Inventory) that collaborate to produce a feasible, data-driven plan. Agents use Retrieval-Augmented Generation (RAG) over ChromaDB and Google Gemini.
+🏆 **1st place, Silver Spectrum Hackathon 2025** (out of 180+ teams)
 
-## Features
+</div>
 
-- **LangGraph orchestration:** Creative, Finance and Inventory agents run in parallel, then a Lead agent coordinates them into a final plan, with per-node retries and fallbacks
-- **MCP tool server:** customer search, inventory and budget data exposed as Model Context Protocol tools, with exponential-backoff retries and a keyword fallback
-- **Golden-dataset evals:** 24 labelled campaign cases run in CI on every push, and against live Gemini before a model change
-- **RAG-enabled agents:** retrieval over ChromaDB for CRM, finance and inventory context
-- **What-If ROI simulator:** compare scenarios by discount, duration, target size and budget before spending
-- **Sentiment and trend analysis:** analyzes campaign text and keywords for optimization
-- **Real-time updates:** WebSocket channel for live agent collaboration
+---
 
-## Tech Stack
+## What it does
 
-| Layer | Technologies |
+You describe a campaign, like *"Festive sale for students"* for *Wireless Headphones*. MarketBridge then:
+
+1. Runs three **specialist agents in parallel**:
+   - **Creative** writes the strategy, audience and channels.
+   - **Finance** sets the budget and ROI.
+   - **Inventory** checks whether stock covers the expected demand.
+2. A **Lead agent** reads all three reports, flags conflicts and recommends launch, caution or hold.
+3. A **final plan** gives a go/no-go decision with the budget and expected ROI.
+
+Each agent calls **Google Gemini**. If Gemini is slow or down, every agent falls back to deterministic business rules, so a campaign run always finishes.
+
+## Highlights
+
+| | |
 |---|---|
-| Frontend | React, Vite, Framer Motion |
-| Backend | Python, FastAPI |
-| AI / LLM | Google Gemini API, LangGraph, MCP |
-| Retrieval | RAG, ChromaDB |
+| 🔀 **LangGraph orchestration** | A typed `StateGraph` fans out to 3 agents and joins at the Lead agent. Each node retries with backoff and falls back safely. |
+| 🧰 **MCP tool server** | Customer search, inventory and budget data are exposed as Model Context Protocol tools, with exponential-backoff retries and a keyword-search fallback. |
+| 🔎 **RAG over ChromaDB** | Semantic search over customer profiles to choose target segments. |
+| ✅ **Golden-dataset evals** | 24 labelled campaign cases run through the full graph on every push, and can run against live Gemini before a model upgrade. |
+| 📐 **Retrieval experiment** | 5 chunking strategies measured on 22 labelled queries. The winner raised recall@5 from **0.84 to 0.96** (TF-IDF). |
+| 🧪 **Tested API** | 27 pytest tests: 96% coverage of `main.py`, 92% of `mcp_server.py`, with mocked LLM calls. |
+| 📈 **What-If simulator** | Compares conservative, balanced and aggressive scenarios by discount, duration, audience size and budget. |
 
-## API Endpoints
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[React + Vite UI] -->|REST| API[FastAPI]
+    API --> G
+
+    subgraph G[LangGraph workflow]
+        direction LR
+        S((start)) --> C[Creative]
+        S --> F[Finance]
+        S --> I[Inventory]
+        C --> L[Lead]
+        F --> L
+        I --> L
+        L --> P[Final plan]
+    end
+
+    C & F & I & L -.-> LLM[(Google Gemini)]
+    MCP[MCP tool server] --> DB[(ChromaDB<br/>customer index)]
+    MCP --> D[(budget and<br/>inventory data)]
+    Client[Any MCP client] --> MCP
+```
+
+| Component | File | Role |
+|---|---|---|
+| API | `backend/main.py` | REST endpoints, request logging and `/metrics` |
+| Workflow | `backend/agent_graph.py` | LangGraph state, nodes, edges, retry policy |
+| Agents | `backend/agents/` | Creative, Finance, Inventory and Lead agents |
+| Tool server | `backend/mcp_server.py` | MCP tools with retries and fallback |
+| Retrieval | `backend/rag_system.py` | ChromaDB index of customer profiles |
+
+## Quick start
+
+**1. Backend**
+
+```bash
+cd backend
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # then add your Gemini key
+python main.py              # http://localhost:8000  (docs at /docs)
+```
+
+**2. Frontend**
+
+```bash
+cd frontend
+npm install
+npm run dev                 # http://localhost:5173
+```
+
+**3. MCP server (optional)**
+
+```bash
+cd backend
+python mcp_server.py        # stdio transport
+mcp dev mcp_server.py       # opens the MCP Inspector to try each tool
+```
+
+### Environment variables
+
+| Variable | Required | Default | Purpose |
+|---|---|---|---|
+| `GEMINI_API_KEY` | For live LLM output | none | Gemini API key. Without it, agents use their rule-based fallback. |
+| `GEMINI_MODEL` | No | `gemini-2.0-flash` | Model used by every agent. Change it to test a new model version. |
+| `MARKETBRIDGE_LEGACY` | No | unset | Set to `1` to run the original sequential pipeline instead of the graph. |
+
+## API
 
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/run_campaign` | Run the multi-agent planning system |
-| POST | `/api/what_if` | Generate what-if scenarios |
-| POST | `/api/sentiment_analysis` | Sentiment and trend analysis |
-| GET | `/health` | Health check |
-| WS | `/ws/{client_id}` | Real-time agent updates |
+| `POST` | `/run_campaign` | Run the agent workflow. Body: `{"query": "...", "product": "..."}` |
+| `POST` | `/api/what_if` | Generate what-if scenarios |
+| `POST` | `/api/sentiment_analysis` | Sentiment and keyword trend analysis |
+| `GET` | `/health` | Health check |
+| `GET` | `/metrics` | Request counts, errors and average latency by path |
+| `WS` | `/ws/{client_id}` | Real-time agent status channel |
 
-## Setup
-
-### Backend
-
-    cd backend
-    python3 -m venv venv
-    source venv/bin/activate
-    pip install -r requirements.txt
-    python main.py
-
-Runs at http://localhost:8000 (API docs at /docs). Create `backend/.env`:
-
-    GEMINI_API_KEY=your_gemini_api_key
-    GEMINI_MODEL=gemini-2.0-flash   # optional
-
-### Frontend
-
-    cd frontend
-    npm install
-    npm run dev
-
-Runs at http://localhost:5173.
-
-## Agent Workflow (LangGraph)
-
-```mermaid
-graph TD
-    START --> creative
-    START --> finance
-    START --> inventory
-    creative --> lead
-    finance --> lead
-    inventory --> lead
-    lead --> final_plan
-    final_plan --> END
+```bash
+curl -X POST http://localhost:8000/run_campaign \
+  -H "Content-Type: application/json" \
+  -d '{"query": "Festive sale for students", "product": "Smart Watch"}'
 ```
 
-`backend/agent_graph.py` defines the graph. Specialist nodes retry up to 3 times with backoff; if an agent still fails, it returns a safe fallback report and the error is recorded in state, so one failing agent never breaks the whole plan. Set `MARKETBRIDGE_LEGACY=1` to run the original sequential pipeline. Set `GEMINI_MODEL` to change the model version.
+## How the agent workflow works
 
-## MCP Tool Server
+`backend/agent_graph.py` defines a LangGraph `StateGraph` over a typed `CampaignState`:
 
-`backend/mcp_server.py` exposes MarketBridge data to any MCP client:
+- **Fan-out:** `creative`, `finance` and `inventory` all start from `START` and run in parallel.
+- **Fan-in:** `lead` waits for all three, then `final_plan` builds the decision.
+- **Retries:** each agent node has a `RetryPolicy` with 3 attempts and exponential backoff.
+- **Fail-safe:** if an agent still fails, its node writes a safe fallback report and logs the error to an `errors` list in the state, using a reducer so parallel nodes can each add errors. One failing agent never breaks the whole plan.
 
-| Tool | Purpose |
+## MCP tool server
+
+| Tool | Returns |
 |---|---|
-| `search_customers` | Semantic search over the ChromaDB customer index |
-| `get_customer` | One customer profile by id |
-| `check_inventory` | Stock by region, flags regions below reorder level |
-| `get_budget` | Marketing budget configuration |
+| `search_customers(query, product, top_k)` | The most relevant customers from ChromaDB, with similarity scores |
+| `get_customer(customer_id)` | One full customer profile |
+| `check_inventory(product)` | Stock by region, and which regions are below their reorder level |
+| `get_budget()` | Budget configuration |
 
-Data calls retry with exponential backoff. If ChromaDB is still down, `search_customers` falls back to keyword search and returns a warning instead of an error.
-
-    cd backend
-    python mcp_server.py          # stdio
-    mcp dev mcp_server.py         # MCP Inspector
+Each data call retries 3 times, with delays doubling each time (0.2 s, then 0.4 s). If ChromaDB is still unavailable, `search_customers` returns keyword-search results with `"source": "keyword_fallback"` and a warning, rather than an error. The tests call every tool through a real in-memory MCP client session, including the retry and fallback paths.
 
 ## Evaluation
 
-`evals/golden_cases.json` holds 24 golden cases (4 products x 6 campaign types). Each case runs through the full graph and is checked field by field: budget, ROI, available stock, demand, inventory status, lead status and final go/no-go.
+`evals/golden_cases.json` holds **24 golden cases** (4 products × 6 campaign types). Each case runs through the full graph and is checked field by field: budget, ROI, available stock, demand, inventory status, Lead status and the final go/no-go decision.
 
-    pytest evals -v                                            # offline, deterministic (CI)
-    EVAL_LIVE=1 GEMINI_API_KEY=... GEMINI_MODEL=gemini-2.5-flash pytest evals -v   # live model
+```bash
+pytest evals -v                                    # offline and deterministic (runs in CI)
+EVAL_LIVE=1 GEMINI_API_KEY=... \
+  GEMINI_MODEL=gemini-2.5-flash pytest evals -v    # live: test a model upgrade before switching
+```
 
-A failing case names the field that changed, so you can tell whether the regression came from the agent logic, the LLM output or the data.
+A failing case names the field that changed. That tells you whether a regression came from the agent logic, the LLM output or the data.
 
-## Retrieval Experiment
+## Retrieval experiment
 
-`experiments/chunking_experiment.py` compares ways of chunking customer profiles on 22 labelled queries. With TF-IDF:
+`experiments/chunking_experiment.py` compares ways of splitting customer profiles into chunks, using 22 labelled queries:
 
 | Strategy | Chunks | Recall@3 | Recall@5 | MRR |
-|---|---|---|---|---|
-| Previous index text | 20 | 0.788 | 0.841 | 0.921 |
-| **Full profile (now used)** | 20 | **0.947** | **0.962** | **1.0** |
-| Per-field chunks | 80 | 0.902 | 0.947 | 1.0 |
-| 16-word windows | 83 | 0.932 | 0.947 | 1.0 |
-| 32-word windows | 40 | 0.932 | 0.947 | 1.0 |
+|---|---:|---:|---:|---:|
+| Original index text | 20 | 0.788 | 0.841 | 0.921 |
+| **Full profile (now used)** | 20 | **0.947** | **0.962** | **1.000** |
+| Per-field chunks | 80 | 0.902 | 0.947 | 1.000 |
+| 16-word windows | 83 | 0.932 | 0.947 | 1.000 |
+| 32-word windows | 40 | 0.932 | 0.947 | 1.000 |
 
-The previous index text skipped purchase history and segments, so `rag_system.py` now indexes the full profile (collection `marketbridge_customers_v2`). Run with ChromaDB's default embedding model: `python experiments/chunking_experiment.py --embedder minilm`.
+**What it found:** the original index read fields the data doesn't have (`interests`, `income`), so purchase history and customer segments were never indexed. Indexing the full profile fixed this. The live index now uses the full profile, in the collection `marketbridge_customers_v2`.
+
+These numbers use TF-IDF on a small dataset of 20 customers. To rerun the experiment with ChromaDB's default neural embedding model:
+
+```bash
+python experiments/chunking_experiment.py --embedder minilm
+```
 
 ## Testing
 
-    pip install fastapi==0.104.1 httpx==0.27.2 pytest pytest-cov anyio python-dotenv numpy uvicorn langgraph "mcp>=1.20,<2"
-    pytest tests --cov=main --cov=mcp_server
-    pytest evals -v
+```bash
+pip install fastapi==0.104.1 httpx==0.27.2 pytest pytest-cov anyio \
+    python-dotenv numpy uvicorn langgraph "mcp>=1.20,<2"
+pytest tests --cov=main --cov=mcp_server     # 27 tests: API + MCP server
+pytest evals -v                              # 24 golden cases
+python benchmark.py                          # in-process latency of /api/what_if
+```
 
-`tests/` covers the API layer and the MCP server (tools called through a real in-memory MCP client session, including retry and fallback paths). Gemini, ChromaDB and the sentiment analyzer are mocked, so tests run offline with no API key. CI runs both suites on every push via GitHub Actions.
+Gemini, ChromaDB and the sentiment analyzer are mocked, so everything runs offline with no API key. GitHub Actions runs both suites on every push.
 
-## Folder Structure
+## Project structure
 
-    MarketBridge/
-    ├── frontend/          # React + Vite UI
-    ├── backend/
-    │   ├── agents/        # Creative, Finance, Inventory agents
-    │   ├── agent_graph.py # LangGraph workflow
-    │   ├── agent_manager.py
-    │   ├── mcp_server.py  # MCP tool server
-    │   ├── rag_system.py
-    │   ├── scenario_generator.py
-    │   ├── scripts/       # manual demo and Gemini check scripts
-    │   └── main.py        # FastAPI entry point
-    ├── tests/             # pytest suite
-    ├── evals/             # golden-dataset evals
-    ├── experiments/       # retrieval chunking experiment
-    └── .github/workflows/ # CI
+```
+MarketBridge/
+├── backend/
+│   ├── main.py               # FastAPI app
+│   ├── agent_graph.py        # LangGraph workflow
+│   ├── agent_manager.py      # entry point used by the API
+│   ├── agents/               # Creative, Finance, Inventory, Lead
+│   ├── mcp_server.py         # MCP tool server
+│   ├── rag_system.py         # ChromaDB retrieval
+│   ├── scenario_generator.py # What-If simulator
+│   ├── data/                 # customers, budget, inventory (sample data)
+│   └── scripts/              # manual demo and Gemini check
+├── frontend/                 # React 19 + Vite UI
+├── tests/                    # pytest: API and MCP server
+├── evals/                    # golden-dataset evals
+├── experiments/              # retrieval chunking experiment
+└── .github/workflows/ci.yml  # CI
+```
 
-Benchmark the What-If endpoint (in-process latency): `python benchmark.py`
+## Known limitations and roadmap
+
+- [ ] **Budget mismatch:** the Finance agent picks a budget tier from the campaign text, but the final plan uses the total in `budget.json`. These should come from one source.
+- [ ] **Decision mismatch:** when stock is only *adequate*, the Lead agent still approves, but the final plan asks for review. The evals surface this in 4 cases.
+- [ ] **MCP not yet wired in:** agents don't call the MCP tools yet. The next step is to switch from hard-coded stock levels to `check_inventory`.
+- [ ] **Simulated progress:** the agent progress bar in the UI is simulated. Real progress should stream over the WebSocket channel.
+- [ ] **Sample data only:** customer, budget and inventory data are synthetic.
