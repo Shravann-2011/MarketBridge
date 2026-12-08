@@ -38,7 +38,7 @@ Each agent calls **Google Gemini**. If Gemini is slow or down, every agent falls
 | 🧰 **MCP tool server** | Customer search, inventory and budget data are exposed as Model Context Protocol tools, with exponential-backoff retries and a keyword-search fallback. |
 | 🔎 **RAG over ChromaDB** | Semantic search over customer profiles to choose target segments. |
 | ✅ **Golden-dataset evals** | 24 labelled campaign cases run through the full graph on every push, and can run against live Gemini before a model upgrade. |
-| 📐 **Retrieval experiment** | 5 chunking strategies measured on 22 labelled queries. The winner raised recall@5 from **0.84 to 0.96** (TF-IDF). |
+| 📐 **Retrieval experiment** | 5 chunking strategies measured on 22 labelled queries. Indexing the full profile raised recall@3 from **0.80 to 0.91** with MiniLM embeddings. |
 | 🧪 **Tested API** | 27 pytest tests: 96% coverage of `main.py`, 92% of `mcp_server.py`, with mocked LLM calls. |
 | 📈 **What-If simulator** | Compares conservative, balanced and aggressive scenarios by discount, duration, audience size and budget. |
 
@@ -161,22 +161,25 @@ A failing case names the field that changed. That tells you whether a regression
 
 ## Retrieval experiment
 
-`experiments/chunking_experiment.py` compares ways of splitting customer profiles into chunks, using 22 labelled queries:
+`experiments/chunking_experiment.py` compares ways of splitting customer profiles into chunks, using 22 labelled queries and two embedders: ChromaDB's default neural model (all-MiniLM-L6-v2) and TF-IDF as a keyword baseline.
 
-| Strategy | Chunks | Recall@3 | Recall@5 | MRR |
-|---|---:|---:|---:|---:|
-| Original index text | 20 | 0.788 | 0.841 | 0.921 |
-| **Full profile (now used)** | 20 | **0.947** | **0.962** | **1.000** |
-| Per-field chunks | 80 | 0.902 | 0.947 | 1.000 |
-| 16-word windows | 83 | 0.932 | 0.947 | 1.000 |
-| 32-word windows | 40 | 0.932 | 0.947 | 1.000 |
+| Strategy | Chunks | MiniLM R@3 | MiniLM R@5 | MiniLM MRR | TF-IDF R@3 | TF-IDF R@5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original index text | 20 | 0.803 | 0.932 | 0.929 | 0.788 | 0.841 |
+| **Full profile (now used)** | 20 | **0.909** | 0.955 | 0.932 | **0.947** | **0.962** |
+| Per-field chunks | 80 | 0.894 | 0.939 | 0.955 | 0.902 | 0.947 |
+| 16-word windows | 83 | 0.886 | **0.985** | **0.977** | 0.932 | 0.947 |
+| 32-word windows | 40 | 0.864 | 0.939 | 0.977 | 0.932 | 0.947 |
 
-**What it found:** the original index read fields the data doesn't have (`interests`, `income`), so purchase history and customer segments were never indexed. Indexing the full profile fixed this. The live index now uses the full profile, in the collection `marketbridge_customers_v2`.
+**What it found:**
 
-These numbers use TF-IDF on a small dataset of 20 customers. To rerun the experiment with ChromaDB's default neural embedding model:
+- **A real bug:** the original index read fields the data doesn't have (`interests`, `income`), so purchase history and customer segments were never indexed. Indexing the full profile raised recall@3 from 0.80 to 0.91 with MiniLM, and recall@5 from 0.84 to 0.96 with TF-IDF.
+- **Why the full profile stays the default:** 16-word windows rank slightly better with MiniLM (recall@5 0.985, MRR 0.977), but they need 4x as many chunks, and they come out behind the full profile on recall@3. With 20 customers and 22 queries, a gap of a few points is only one or two queries, so it isn't worth the extra index size yet.
+- **Next step:** repeat the experiment on a larger labelled set before changing the default.
 
 ```bash
-python experiments/chunking_experiment.py --embedder minilm
+python experiments/chunking_experiment.py --embedder minilm   # needs chromadb; downloads the model once
+python experiments/chunking_experiment.py                     # TF-IDF baseline
 ```
 
 ## Testing
