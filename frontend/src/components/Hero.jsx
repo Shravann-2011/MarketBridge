@@ -42,18 +42,6 @@ const FeatureCard = ({ icon, title, description, delay }) => (
   </motion.div>
 );
 
-const StatItem = ({ value, label, delay }) => (
-  <motion.div
-    initial={{ opacity: 0, scale: 0.5 }}
-    animate={{ opacity: 1, scale: 1 }}
-    transition={{ duration: 0.5, delay }}
-    className="stat-item"
-  >
-    <div className="stat-value">{value}</div>
-    <div className="stat-label">{label}</div>
-  </motion.div>
-);
-
 const AgentPreview = ({ agent, delay }) => (
   <motion.div
     initial={{ opacity: 0, x: -50 }}
@@ -93,13 +81,6 @@ export default function Hero() {
       description: "Advanced customer segmentation and targeting for maximum campaign effectiveness."
     },
     
-  ];
-
-  const stats = [
-    { value: "150+", label: "Campaigns Created" },
-    { value: "94%", label: "Success Rate" },
-    { value: "$2.5M+", label: "Budget Managed" },
-    { value: "10K+", label: "Products Tracked" }
   ];
 
   const agents = [
@@ -285,7 +266,7 @@ export default function Hero() {
           >
             <h2 className="cta-title">Ready to Transform Your Marketing?</h2>
             <p className="cta-description">
-              Join thousands of marketers who trust MarketBridge to create winning campaigns
+              Plan a campaign with AI agents in under a minute
             </p>
             <motion.button
               onClick={() => navigate("/campaign")}

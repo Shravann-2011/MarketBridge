@@ -32,7 +32,7 @@ class SentimentTrendAnalyzer:
         if self.gemini_api_key:
             try:
                 genai.configure(api_key=self.gemini_api_key)
-                self.model = genai.GenerativeModel('gemini-pro')
+                self.model = genai.GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-2.0-flash"))
                 print("✅ Gemini AI configured successfully for sentiment analysis")
             except Exception as e:
                 print(f"❌ Failed to configure Gemini: {e}")

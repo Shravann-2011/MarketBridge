@@ -52,11 +52,6 @@ const AgentSection = () => {
       ],
       icon: '🎨',
       color: '#7c3aed',
-      stats: {
-        'Campaigns': '150+',
-        'Success Rate': '94%',
-        'Avg. ROI': '340%'
-      },
       result: campaignResults?.Creative
     },
     {
@@ -72,11 +67,6 @@ const AgentSection = () => {
       ],
       icon: '💰',
       color: '#06b6d4',
-      stats: {
-        'Budget Managed': '$2.5M+',
-        'Cost Savings': '23%',
-        'Accuracy': '99.8%'
-      },
       result: campaignResults?.Finance
     },
     {
@@ -92,11 +82,6 @@ const AgentSection = () => {
       ],
       icon: '📦',
       color: '#10b981',
-      stats: {
-        'Products': '10K+',
-        'Regions': '25',
-        'Accuracy': '98.5%'
-      },
       result: campaignResults?.Inventory
     },
     {
@@ -112,11 +97,6 @@ const AgentSection = () => {
       ],
       icon: '🎯',
       color: '#f59e0b',
-      stats: {
-        'Coordination': '500+',
-        'Accuracy': '97%',
-        'Success Rate': '96%'
-      },
       result: campaignResults?.Lead
     }
   ];
@@ -158,27 +138,8 @@ const AgentSection = () => {
           ))}
         </div>
 
-        <div className="agent-stats">
-          <div className="stat-item">
-            <div className="stat-number">500+</div>
-            <div className="stat-label">Campaigns Created</div>
-          </div>
-          <div className="stat-item">
-            <div className="stat-number">$5M+</div>
-            <div className="stat-label">Budget Managed</div>
-          </div>
-          <div className="stat-item">
-            <div className="stat-number">10K+</div>
-            <div className="stat-label">Products Tracked</div>
-          </div>
-          <div className="stat-item">
-            <div className="stat-number">97%</div>
-            <div className="stat-label">Coordination Rate</div>
-          </div>
-        </div>
-
         {campaignResults && !isLoading && (
-          <CampaignExecutionPlan campaignData={campaignResults} />
+          <CampaignExecutionPlan campaignResults={campaignResults} />
         )}
       </div>
     </div>

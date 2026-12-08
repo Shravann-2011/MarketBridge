@@ -48,7 +48,8 @@ MarketBridge automates marketing campaign planning with specialized LLM agents (
 
 Runs at http://localhost:8000 (API docs at /docs). Create `backend/.env`:
 
-    GOOGLE_API_KEY=your_google_generative_ai_key
+    GEMINI_API_KEY=your_gemini_api_key
+    GEMINI_MODEL=gemini-2.0-flash   # optional
 
 ### Frontend
 
@@ -133,6 +134,7 @@ The previous index text skipped purchase history and segments, so `rag_system.py
     │   ├── mcp_server.py  # MCP tool server
     │   ├── rag_system.py
     │   ├── scenario_generator.py
+    │   ├── scripts/       # manual demo and Gemini check scripts
     │   └── main.py        # FastAPI entry point
     ├── tests/             # pytest suite
     ├── evals/             # golden-dataset evals
