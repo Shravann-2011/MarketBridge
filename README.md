@@ -182,7 +182,7 @@ python experiments/chunking_experiment.py --embedder minilm
 ## Testing
 
 ```bash
-pip install fastapi==0.104.1 httpx==0.27.2 pytest pytest-cov anyio \
+pip install fastapi==0.115.12 httpx==0.27.2 pytest pytest-cov anyio \
     python-dotenv numpy uvicorn langgraph "mcp>=1.20,<2"
 pytest tests --cov=main --cov=mcp_server     # 27 tests: API + MCP server
 pytest evals -v                              # 24 golden cases
