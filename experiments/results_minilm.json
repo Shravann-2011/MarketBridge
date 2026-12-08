@@ -1,0 +1,32 @@
+{
+  "current": {
+    "chunks": 20,
+    "recall@3": 0.803,
+    "recall@5": 0.932,
+    "mrr": 0.929
+  },
+  "full": {
+    "chunks": 20,
+    "recall@3": 0.909,
+    "recall@5": 0.955,
+    "mrr": 0.932
+  },
+  "field": {
+    "chunks": 80,
+    "recall@3": 0.894,
+    "recall@5": 0.939,
+    "mrr": 0.955
+  },
+  "window-16": {
+    "chunks": 83,
+    "recall@3": 0.886,
+    "recall@5": 0.985,
+    "mrr": 0.977
+  },
+  "window-32": {
+    "chunks": 40,
+    "recall@3": 0.864,
+    "recall@5": 0.939,
+    "mrr": 0.977
+  }
+}
